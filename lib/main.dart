@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 void main() {
   runApp(const MyWidget());
 }
+
 class MyWidget extends StatefulWidget {
   const MyWidget({super.key});
 
@@ -11,7 +12,7 @@ class MyWidget extends StatefulWidget {
 }
 
 class _MyWidgetState extends State<MyWidget> {
-  int compteur=0;
+  int compteur = 0;
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -20,7 +21,35 @@ class _MyWidgetState extends State<MyWidget> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-            Text("la valeur du compteur est : $compteur"),
+              Text("la valeur du compteur est : $compteur"),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton( onPressed: () {
+                      setState(() {
+                        compteur++;
+                      });
+                    }, icon: Icon(Icons.add)),
+                 
+                  IconButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur = 0;
+                      });
+                    },
+                    icon: Icon(Icons.refresh),
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      setState(() {
+                        compteur--;
+                      });
+                    },
+                    icon: Icon(Icons.remove
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
